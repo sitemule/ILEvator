@@ -14,6 +14,17 @@
 		<maven.compiler.target>11</maven.compiler.target>
 	</properties>
 	
+	<dependencyManagement>
+		<dependencies>
+			<!-- littleproxy brings 3.13.0: GHSA-j288-q9x7-2f5v, fixed in 3.18.0 -->
+			<dependency>
+				<groupId>org.apache.commons</groupId>
+				<artifactId>commons-lang3</artifactId>
+				<version>3.18.0</version>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
+
 	<dependencies>
 		<dependency>
 			<groupId>xyz.rogfam</groupId>
@@ -23,7 +34,7 @@
 		<dependency>
 			<groupId>org.apache.logging.log4j</groupId>
 			<artifactId>log4j-core</artifactId>
-			<version>2.21.1</version>
+			<version>2.25.4</version>
 			<optional>true</optional>
 		</dependency>
 		<dependency>
@@ -34,7 +45,7 @@
 		<dependency>
 			<groupId>org.apache.httpcomponents.client5</groupId>
 			<artifactId>httpclient5</artifactId>
-			<version>5.2.1</version>
+			<version>5.6.3</version>
 		</dependency>
 	</dependencies>
 	
