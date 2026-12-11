@@ -22,12 +22,16 @@
 # Master copy: .sitemule/sync_build.sh in the sitemule-factory repo - the same file in every
 # project that builds this way; project settings go in its .env.
 
-# Load .env if present (does not override already-exported vars)
+# Load .env if present. Variables already exported win (e.g. DEPLOY_PATH=... LIB=... for a run
+# against another environment): sourcing alone would overwrite them, so they are put back after.
 if [ -f ".env" ]; then
+    _exported=$(export -p)
     set -o allexport
     # shellcheck disable=SC1091
     source .env
     set +o allexport
+    eval "$_exported"
+    unset _exported
 fi
 
 : "${I_HOST:?I_HOST is not set. Add it to .env or export it before running.}"
